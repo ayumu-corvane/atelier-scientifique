@@ -44,3 +44,11 @@
  .discipline-bottom{font-size:7px;flex-wrap:wrap}
  .top>div{font-size:8px}
 }
+
+/* Searchable discipline navigation */
+.discipline-search{margin:4px 14px 10px;padding:0 10px;height:38px;display:flex;align-items:center;gap:8px;border:1px solid #ffffff24;border-radius:4px;background:#ffffff09;color:#aeb9c2;flex-shrink:0}
+.discipline-search>svg{width:15px;height:15px;flex-shrink:0}
+.discipline-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f4f1eb;font:11px 'DM Sans',sans-serif}
+.discipline-search input::placeholder{color:#9ba6b0}
+.discipline-search button{border:0;background:transparent;color:#c7d0d7;font-size:19px;padding:0 2px;line-height:1}
+.no-results{padding:20px 18px;color:#aeb7be;font-size:11px;line-height:1.6}
