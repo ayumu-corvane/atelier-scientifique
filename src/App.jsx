@@ -365,6 +365,7 @@ function AIPage(){
  const [settings,setSettings]=React.useState(()=>({...defaults,...read('ats-ai-settings',{})}));
  const [settingsOpen,setSettingsOpen]=React.useState(false);
  const [draft,setDraft]=React.useState('');
+ const [fieldContext,setFieldContext]=React.useState('General / all disciplines');
  const [sending,setSending]=React.useState(false);
  const [error,setError]=React.useState('');
  const bottomRef=React.useRef(null);
@@ -386,7 +387,7 @@ function AIPage(){
   setChats(old=>old.some(c=>c.id===id)?old.map(c=>c.id===id?{...c,title:c.messages.length?c.title:content.slice(0,42),messages:nextMessages,updatedAt:Date.now()}:c):[{...chat,title:content.slice(0,42),messages:nextMessages},...old]);
   setDraft('');setSending(true);setError('');
   try{
-   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:nextMessages.slice(-24).map(m=>({role:m.role,content:m.content})),persona:settings,context:'Atelier Scientifique (ATS), an interdisciplinary learning and creative workshop.'})});
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:nextMessages.slice(-24).map(m=>({role:m.role,content:m.content})),persona:settings,context:'Atelier Scientifique (ATS), an interdisciplinary learning and creative workshop. Selected field: '+fieldContext})});
    const result=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(result.error||'The AI could not respond. Please try again.');
    const reply={role:'assistant',content:result.reply||'I did not receive a text response.',createdAt:Date.now()};
@@ -404,7 +405,7 @@ function AIPage(){
     {chats.length===0?<div className="ai-history-empty">Your conversations will appear here.</div>:chats.map(chat=><div className={'ai-history-item '+(chat.id===activeId?'selected':'')} key={chat.id}><button className="ai-history-open" onClick={()=>{setActiveId(chat.id);setError('')}}><MessageSquare/><span>{chat.title}</span></button><button className="ai-history-action" title="Rename" onClick={()=>renameChat(chat.id)}>✎</button><button className="ai-history-action" title="Delete" onClick={()=>deleteChat(chat.id)}><Trash2/></button></div>)}
    </aside>
    <div className="ai-conversation">
-    <div className="ai-conversation-top"><div><span>YOUR AI COMPANION</span><b>{settings.name||'Your AI'}</b></div><small>{settings.personality}</small></div>
+    <div className="ai-conversation-top"><div><span>YOUR AI COMPANION</span><b>{settings.name||'Your AI'}</b></div><label className="ai-context-picker"><span>FIELD CONTEXT</span><select value={fieldContext} onChange={e=>setFieldContext(e.target.value)}><option>General / all disciplines</option>{all.map(field=><option key={field.name}>{field.name}</option>)}</select></label></div>
     <div className="ai-messages">
      {!active||active.messages.length===0?<div className="ai-welcome"><div className="ai-orb"><Sparkles/></div><span>WELCOME TO ATS AI LAB</span><h2>What are we exploring today?</h2><p>Ask a question, develop an idea, untangle a difficult concept or start a project. Your AI can adapt its style to the way you like to think.</p><div className="ai-prompts">{['Explain a difficult scientific idea from first principles.','Help me invent an unusual mechanical project.','Let’s explore an obscure field of knowledge.','Challenge one of my ideas with thoughtful questions.'].map(x=><button key={x} onClick={()=>setDraft(x)}>{x}<ChevronRight/></button>)}</div></div>:active.messages.map((m,i)=><article className={'ai-message '+m.role} key={i}><div className="ai-avatar">{m.role==='assistant'?<Sparkles/>:'Y'}</div><div className="ai-message-body"><span>{m.role==='assistant'?settings.name||'AI':'YOU'}</span><p>{m.content}</p></div></article>)}
      {sending&&<article className="ai-message assistant"><div className="ai-avatar"><Sparkles/></div><div className="ai-message-body"><span>{settings.name||'AI'}</span><p className="ai-typing">Thinking through that…</p></div></article>}
