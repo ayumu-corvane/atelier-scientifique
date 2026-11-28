@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Atom,Orbit,Rocket,Calculator,Shapes,Cog,Bot,Palette,BookOpen,FlaskConical,Dna,Leaf,CircuitBoard,Ruler,DraftingCompass,Telescope,Brain,Code2,Music2,Feather,Landmark,Waves,ChevronRight,Menu,X,Lightbulb,Compass,PanelLeftClose,PanelLeftOpen,ArrowLeft,Search,BookMarked,Layers,Microscope,Workflow,Globe2,Target,ExternalLink,GraduationCap,FlaskRound,Map,Blocks,MessageCircleQuestion} from 'lucide-react';
+import {Atom,Orbit,Rocket,Calculator,Shapes,Cog,Bot,Palette,BookOpen,FlaskConical,Dna,Leaf,CircuitBoard,Ruler,DraftingCompass,Telescope,Brain,Code2,Music2,Feather,Landmark,Waves,ChevronRight,Menu,X,Lightbulb,Compass,PanelLeftClose,PanelLeftOpen,ArrowLeft,Search,BookMarked,Layers,Microscope,Workflow,Globe2,ExternalLink,GraduationCap,MessageCircleQuestion} from 'lucide-react';
 
 const groups=[
 {title:'PHYSICAL SCIENCES',items:[['Theoretical Physics',Atom],['Quantum Physics',Waves],['Classical Physics',Orbit],['Particle Physics',Atom],['Nuclear Physics',Atom],['Chemistry',FlaskConical]]},
