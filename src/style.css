@@ -133,3 +133,14 @@
 .discipline-bottom .back-link:hover{color:#b87354}
 @media(max-width:900px){.field-hero{grid-template-columns:1fr .7fr;gap:10px}.project-grid{grid-template-columns:1fr 1fr}.resource-list{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.field-hero{grid-template-columns:1fr;padding:30px 0 25px}.field-hero .discipline-art{width:min(80vw,270px);margin:0 auto}.field-nav{margin:0 -24px;padding:10px 24px}.field-section{padding:34px 0 30px}.info-grid{grid-template-columns:1fr}.branch-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.resource-list{grid-template-columns:1fr}.field-hero h1{font-size:clamp(42px,10vw,64px)}.field-meta{gap:6px}.field-meta span{font-size:7px}.section-heading p{font-size:12px}.starter-check{padding:15px}.discipline-bottom{align-items:flex-start}.discipline-bottom>span{font-size:7px}}
+
+/* Three clear discipline tabs: content switches on click, not anchor scrolling */
+.field-tabs{position:relative;top:auto;display:flex;gap:9px;overflow-x:auto;padding:15px 0;background:transparent;border-bottom:1px solid #e3ded5}
+.field-tabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #e2dcd2;background:#fbfaf7;color:#777b77;font:9px 'DM Mono';letter-spacing:.1em;white-space:nowrap;cursor:pointer}
+.field-tabs button svg{width:15px;height:15px}
+.field-tabs button:hover{border-color:#c58a6e;color:#9c6349}
+.field-tabs button.current{color:#9c6349;border-color:#cda78e;background:#f0ebe3}
+.field-guide-content .field-section:first-child{padding-top:34px}
+.field-tab-panel{min-height:360px;padding:18px 0 34px}
+.field-tab-panel .field-section{padding-top:32px;border-bottom:0}
+@media(max-width:760px){.field-tabs{margin:0 -24px;padding:12px 24px}.field-tabs button{padding:11px 12px;font-size:8px;gap:7px}.field-tab-panel{padding-top:8px}}
