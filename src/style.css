@@ -52,3 +52,84 @@
 .discipline-search input::placeholder{color:#9ba6b0}
 .discipline-search button{border:0;background:transparent;color:#c7d0d7;font-size:19px;padding:0 2px;line-height:1}
 .no-results{padding:20px 18px;color:#aeb7be;font-size:11px;line-height:1.6}
+
+/* ATS comprehensive discipline field guides */
+.field-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);align-items:center;gap:28px;padding:44px 0 38px;border-bottom:1px solid #e0dcd3}
+.field-hero-copy{max-width:700px}
+.field-hero .discipline-icon{margin-top:26px}
+.field-hero h1{font:500 clamp(44px,5.7vw,76px)/1.02 'Playfair Display';letter-spacing:-.05em;color:#27313b;margin:20px 0 17px}
+.field-hero-copy>p{max-width:650px;color:#6f746f;font-size:15px;line-height:1.9;margin:0}
+.field-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.field-meta span{padding:7px 9px;border:1px solid #e4ddd2;color:#8b796b;font:8px 'DM Mono';letter-spacing:.1em}
+.field-hero .discipline-art{width:min(100%,330px)}
+.field-nav{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow-x:auto;padding:13px 0;background:#f6f4ef;border-bottom:1px solid #e3ded5;scrollbar-width:thin}
+.field-nav a{flex:0 0 auto;text-decoration:none;color:#777b77;border:1px solid transparent;padding:9px 10px;font:8px 'DM Mono';letter-spacing:.08em;white-space:nowrap}
+.field-nav a:hover,.field-nav a.current{color:#9c6349;border-color:#dfcfc1;background:#f0ebe3}
+.field-content{max-width:1000px;margin:0 auto;width:100%;padding:10px 0 25px}
+.field-section{padding:45px 0 38px;border-bottom:1px solid #e1ddd5;scroll-margin-top:66px}
+.section-heading{max-width:740px;margin-bottom:23px}
+.section-heading>span{font:8px 'DM Mono';letter-spacing:.16em;color:#b17a5e}
+.section-heading h2{font:500 clamp(26px,3vw,36px)/1.15 'Playfair Display';color:#2c3740;margin:11px 0 10px}
+.section-heading p{font-size:13px;line-height:1.85;color:#777970;margin:0;max-width:720px}
+.field-highlight{display:flex;gap:16px;align-items:flex-start;padding:19px 21px;background:#eee9df;border:1px solid #e1d8ca;color:#4d5960;margin-top:24px}
+.field-highlight>svg{width:21px;height:21px;color:#b87354;flex-shrink:0}
+.field-highlight b{font:11px 'DM Mono';letter-spacing:.06em;color:#8d624c}
+.field-highlight p{font-size:12px;line-height:1.8;color:#69716f;margin:7px 0 0}
+.info-card{background:#fbfaf7;border:1px solid #e6e1d8;padding:22px 23px;min-width:0}
+.info-card-head{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid #e9e4dc}
+.info-card-head svg{width:18px;height:18px;color:#b87354}
+.info-card-head h3{font:500 17px 'Playfair Display';color:#34404a;margin:0}
+.info-card ul{padding-left:18px;margin:15px 0 0}
+.info-card li{font-size:12px;line-height:1.8;color:#6d746f;padding:3px 0 3px 3px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.starter-check{margin-top:14px;padding:18px 21px;border:1px solid #e6e1d8;background:#f9f7f2}
+.starter-title{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:#4a555b}
+.starter-title svg{width:18px;color:#b87354}
+.starter-title b{font:11px 'DM Mono';letter-spacing:.04em}
+.starter-title small{margin-left:auto;color:#9b8a7d;font:9px 'DM Mono'}
+.starter-check label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid #ebe6de;color:#69716f;font-size:12px;line-height:1.5;cursor:pointer}
+.starter-check input{accent-color:#b87354;margin-top:2px}
+.branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.branch-grid button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 15px;background:#fbfaf7;border:1px solid #e6e1d8;color:#46515a}
+.branch-grid button:hover{border-color:#c58a6e}
+.branch-grid button span{font:9px 'DM Mono';color:#b27a5c}
+.branch-grid button b{font-size:12px;font-weight:500;flex:1}
+.branch-grid button svg{width:15px;color:#9b9a91}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.project-card{min-height:175px;display:flex;flex-direction:column;padding:17px;background:#fbfaf7;border:1px solid #e6e1d8}
+.project-card>span{font:8px 'DM Mono';letter-spacing:.14em;color:#b17a5e}
+.project-card p{font:500 15px/1.6 'Playfair Display';color:#39444c;margin:13px 0 18px;flex:1}
+.project-card button{display:flex;align-items:center;gap:6px;align-self:flex-start;padding:7px 0;border:0;border-top:1px solid #e5ded4;background:transparent;color:#9b6b53;font:9px 'DM Mono'}
+.project-card button svg{width:13px}
+.notes-panel{margin-top:14px;padding:18px;background:#eee9df;border:1px solid #e0d7c9;display:flex;flex-direction:column;gap:9px}
+.notes-panel label{font:9px 'DM Mono';letter-spacing:.14em;color:#946b55}
+.notes-panel textarea{width:100%;min-height:125px;resize:vertical;padding:12px;border:1px solid #ddd5c9;background:#fbfaf7;color:#34404a;font:12px/1.7 'DM Sans';outline-color:#bd8a6b}
+.notes-panel small{font-size:10px;color:#8a8b82}
+.notes-panel button{align-self:flex-start;padding:9px 13px;border:1px solid #cdb9a7;background:#f8f5ef;color:#8e624b;font:9px 'DM Mono'}
+.notes-panel button:disabled{opacity:.45;cursor:not-allowed}
+.connection-box{padding:21px;border:1px solid #e6e1d8;background:#fbfaf7}
+.connection-box>div:first-child{display:flex;align-items:center;gap:9px;color:#46515a}
+.connection-box>div:first-child svg{width:18px;color:#b87354}
+.connection-box>div:first-child b{font:11px 'DM Mono'}
+.connection-tags{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.connection-tags button{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #e5ded4;background:#f5f2ec;color:#6d716d;font-size:11px}
+.connection-tags button svg{width:12px}
+.connection-box>p{max-width:700px;margin:13px 0 0;color:#777970;font-size:12px;line-height:1.8}
+.pathway{border-left:1px solid #d9c9b8;margin:7px 0 0 12px;padding-left:23px}
+.pathway>div{position:relative;display:flex;gap:16px;padding:0 0 23px}
+.pathway>div:last-child{padding-bottom:0}
+.pathway>div>span{position:absolute;left:-31px;top:0;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#bd7958;color:#fff;font:7px 'DM Mono'}
+.pathway section b{font:500 16px 'Playfair Display';color:#39444c}
+.pathway section p{margin:6px 0 0;max-width:720px;color:#777970;font-size:12px;line-height:1.8}
+.resource-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.resource-list a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#fbfaf7;border:1px solid #e6e1d8;color:#56616a;text-decoration:none;font-size:11px}
+.resource-list a:hover{border-color:#c58a6e;color:#9b6b53}
+.resource-list svg{width:14px;flex-shrink:0;color:#b87354}
+.research-note{display:flex;gap:12px;margin-top:14px;padding:16px;background:#eee9df;color:#68716f}
+.research-note svg{width:18px;height:18px;flex-shrink:0;color:#b87354}
+.research-note p{font-size:11px;line-height:1.8;margin:0}
+.research-note b{color:#8e624b}
+.discipline-bottom .back-link{margin:0;border:0}
+.discipline-bottom .back-link:hover{color:#b87354}
+@media(max-width:900px){.field-hero{grid-template-columns:1fr .7fr;gap:10px}.project-grid{grid-template-columns:1fr 1fr}.resource-list{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.field-hero{grid-template-columns:1fr;padding:30px 0 25px}.field-hero .discipline-art{width:min(80vw,270px);margin:0 auto}.field-nav{margin:0 -24px;padding:10px 24px}.field-section{padding:34px 0 30px}.info-grid{grid-template-columns:1fr}.branch-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.resource-list{grid-template-columns:1fr}.field-hero h1{font-size:clamp(42px,10vw,64px)}.field-meta{gap:6px}.field-meta span{font-size:7px}.section-heading p{font-size:12px}.starter-check{padding:15px}.discipline-bottom{align-items:flex-start}.discipline-bottom>span{font-size:7px}}
