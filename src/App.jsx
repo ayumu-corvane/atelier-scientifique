@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Atom,Orbit,Rocket,Calculator,Shapes,Cog,Bot,Palette,BookOpen,FlaskConical,Dna,Leaf,CircuitBoard,Ruler,DraftingCompass,Telescope,Brain,Code2,Music2,Feather,Landmark,Waves,ChevronRight,Menu,X,Lightbulb,Compass,PanelLeftClose,PanelLeftOpen,ArrowLeft,Search,BookMarked,Layers,Microscope,Workflow,Globe2,ExternalLink,GraduationCap,MessageCircleQuestion} from 'lucide-react';
+import {Atom,Orbit,Rocket,Calculator,Shapes,Cog,Bot,Palette,BookOpen,FlaskConical,Dna,Leaf,CircuitBoard,Ruler,DraftingCompass,Telescope,Brain,Code2,Music2,Feather,Landmark,Waves,ChevronRight,Menu,X,Lightbulb,Compass,PanelLeftClose,PanelLeftOpen,ArrowLeft,Search,BookMarked,Layers,Microscope,Workflow,Globe2,ExternalLink,GraduationCap,MessageCircleQuestion,Plus} from 'lucide-react';
 
 const groups=[
 {title:'PHYSICAL SCIENCES',items:[['Theoretical Physics',Atom],['Quantum Physics',Waves],['Classical Physics',Orbit],['Particle Physics',Atom],['Nuclear Physics',Atom],['Chemistry',FlaskConical]]},
@@ -190,7 +190,151 @@ function Mark(){return <div className="mark"><b>A<span>/</span>S</b><small>ATELI
 function Sidebar({selected,onSelect,open,onClose,hidden}){const [query,setQuery]=useState('');const filtered=groups.map(g=>({...g,items:g.items.filter(([name])=>name.toLowerCase().includes(query.trim().toLowerCase()))})).filter(g=>g.items.length);return <><button className={open?'scrim show':'scrim'} onClick={onClose}/><aside className={`sidebar ${open?'opened':''} ${hidden?'sidebar-hidden':''}`}><div className="brand"><Mark/><button className="close" onClick={onClose}><X/></button></div><div className="caption">THE IDEA WORKSHOP</div><button className={'entry all '+(!selected?'active':'')} onClick={()=>{onSelect(null);onClose()}}><Lightbulb/><span>All disciplines</span><small>{all.length}</small></button><div className="discipline-search"><Search/><input aria-label="Search disciplines" placeholder="Search disciplines..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}>×</button>}</div><div className="side-scroll">{filtered.length?filtered.map(g=><section className="group" key={g.title}><h3>{g.title}</h3>{g.items.map(([name,Icon])=><button key={name} className={'entry '+(selected===name?'active':'')} onClick={()=>{onSelect(name);onClose()}}><Icon/><span>{name}</span></button>)}</section>):<div className="no-results">No disciplines found</div>}</div><div className="side-foot"><i/> A space for curious minds</div></aside></>}
 function InfoCard({title,items,icon:Icon}){return <article className="info-card"><div className="info-card-head">{Icon&&<Icon/>}<h3>{title}</h3></div><ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul></article>}
 function ResourceLinks({items}){return <div className="resource-list">{items.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer">{label}<ExternalLink/></a>)}</div>}
-function DisciplinePage({selected,item,onBack}){const data=profiles[item.group]||profiles['RARE & SPECIALIST FIELDS'];const sibling=groups.find(g=>g.title===item.group)?.items.map(x=>x[0]).filter(x=>x!==selected).slice(0,8)||[];const intro=specific[selected]||`${selected} explores a focused area within ${item.group.toLowerCase()}, using its own questions, concepts and methods to understand a particular part of the world.`;const [activeTab,setActiveTab]=useState('guide');const [notes,setNotes]=useState('');const [checked,setChecked]=useState([]);const toggle=(v)=>setChecked(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v]);return <section className="discipline-page">
+
+function studioTemplate(selected, group){
+  if(selected==='Character Design' || selected==='Creature Design' || selected==='Worldbuilding' || selected==='Stories' || selected==='Literature'){
+    return {heading:selected==='Character Design'?'Character creator':'Story & character dossier',description:'Build a complete profile, keep the details together, and turn the entry into a visual dossier.',fields:[
+      {key:'name',label:'Name',type:'text',placeholder:'Character name',required:true},
+      {key:'portrait',label:'Portrait / reference image',type:'file'},
+      {key:'age',label:'Age',type:'text',placeholder:'Age or age range'},
+      {key:'birthday',label:'Birthday',type:'text',placeholder:'Day / month / year'},
+      {key:'gender',label:'Gender',type:'text',placeholder:'How the character identifies'},
+      {key:'nationality',label:'Nationality / origin',type:'text',placeholder:'Country, culture, fictional origin...'},
+      {key:'languages',label:'Languages spoken',type:'text',placeholder:'Languages and fluency'},
+      {key:'status',label:'Status / role',type:'text',placeholder:'Occupation, rank, role, current status...'},
+      {key:'personality',label:'Personality',type:'textarea',placeholder:'Describe their temperament, habits, contradictions and how they behave around others.'},
+      {key:'warmth',label:'Warmth',type:'range',min:0,max:10},
+      {key:'confidence',label:'Confidence',type:'range',min:0,max:10},
+      {key:'impulsivity',label:'Impulsivity',type:'range',min:0,max:10},
+      {key:'sociability',label:'Sociability',type:'range',min:0,max:10},
+      {key:'discipline',label:'Discipline',type:'range',min:0,max:10},
+      {key:'likes',label:'Likes',type:'textarea',placeholder:'Little joys, favourite things, preferences...'},
+      {key:'dislikes',label:'Dislikes',type:'textarea',placeholder:'Pet peeves, fears, things they avoid...'},
+      {key:'style',label:'Style & appearance',type:'textarea',placeholder:'Silhouette, clothing, colours, features, accessories...'},
+      {key:'backstory',label:'Backstory',type:'textarea',placeholder:'Where did they come from? What shaped them?'},
+      {key:'family',label:'Family',type:'textarea',placeholder:'Parents, guardians, relatives, chosen family...'},
+      {key:'siblings',label:'Siblings & their status',type:'textarea',placeholder:'Names, ages, relationships, whereabouts and current status...'},
+      {key:'friends',label:'Friends',type:'textarea',placeholder:'Friends and the nature of each relationship...'},
+      {key:'bestFriends',label:'Best friends',type:'textarea',placeholder:'Closest friends and why they matter...'},
+      {key:'hobbies',label:'Hobbies & interests',type:'textarea',placeholder:'What do they do in their free time?'},
+      {key:'skills',label:'Skills & abilities',type:'textarea',placeholder:'Talents, expertise, strengths and limitations...'},
+      {key:'isOC',label:'Is this an original character (OC)?',type:'select',options:['Yes','No','Inspired by an existing character']},
+      {key:'universeType',label:'Belongs to a...',type:'select',options:['Original universe','Novel','Manga','Anime / animation','Comic','Game','Film / series','Roleplay universe','Other','Not decided']},
+      {key:'universe',label:'Story / universe title',type:'text',placeholder:'Which story, manga, novel, animation, etc.?'},
+      {key:'notes',label:'Random notes',type:'textarea',placeholder:'Loose details, quotes, secrets, unfinished ideas...'}
+    ]};
+  }
+  if(group==='FASHION, CHARACTER & DESIGN'){
+    return {heading:'Design brief',description:'Develop a design concept with a clear purpose, visual language and material direction.',fields:[
+      {key:'title',label:'Design / collection name',type:'text',required:true,placeholder:'Give this concept a name'},
+      {key:'format',label:'What are you designing?',type:'select',options:['Clothing item','Outfit','Collection','Costume','Accessory','Creature','Visual identity','Object / product','Other']},
+      {key:'purpose',label:'Concept & purpose',type:'textarea',placeholder:'What is it, who is it for, and what should it communicate?'},
+      {key:'audience',label:'Intended wearer / audience',type:'text',placeholder:'Who is this designed for?'},
+      {key:'silhouette',label:'Silhouette & structure',type:'textarea',placeholder:'Shape, proportions, fit, construction...'},
+      {key:'palette',label:'Colour palette',type:'text',placeholder:'Colours and their roles'},
+      {key:'materials',label:'Materials & textures',type:'textarea',placeholder:'Fabrics, finishes, textures, sustainability...'},
+      {key:'details',label:'Details & features',type:'textarea',placeholder:'Closures, seams, pockets, motifs, accessories...'},
+      {key:'references',label:'References & inspiration',type:'textarea',placeholder:'Art, history, culture, nature, architecture...'},
+      {key:'image',label:'Upload design image',type:'file'},
+      {key:'next',label:'Next steps',type:'textarea',placeholder:'Sketches, tests, pattern, prototype...'}
+    ]};
+  }
+  if(group==='EARTH, MAPS & ENVIRONMENT' || selected==='Geology'){
+    return {heading:'Field observation record',description:'Document a specimen, landform, map observation or environmental investigation.',fields:[
+      {key:'title',label:'Record title / specimen name',type:'text',required:true,placeholder:'Name this observation'},
+      {key:'location',label:'Location & date',type:'text',placeholder:'Where and when was it observed?'},
+      {key:'subject',label:'Subject / classification',type:'text',placeholder:'Rock, mineral, landform, fossil, ecosystem...'},
+      {key:'description',label:'Visible characteristics',type:'textarea',placeholder:'Colour, texture, shape, layers, scale, context...'},
+      {key:'image',label:'Upload photograph / map',type:'file'},
+      {key:'method',label:'Methods & instruments',type:'textarea',placeholder:'How was it observed or measured?'},
+      {key:'evidence',label:'Evidence & measurements',type:'textarea',placeholder:'Record observations, measurements and uncertainty.'},
+      {key:'interpretation',label:'Interpretation / hypothesis',type:'textarea',placeholder:'What might explain the observations?'},
+      {key:'sources',label:'Sources & references',type:'textarea',placeholder:'Maps, papers, datasets, books...'},
+      {key:'next',label:'Questions to investigate next',type:'textarea',placeholder:'What remains unknown?'}
+    ]};
+  }
+  if(group==='MIND, BEHAVIOUR & SOCIETY'){
+    return {heading:'Research & case study',description:'Plan an ethical, evidence-based investigation into a question about minds, behaviour or society.',fields:[
+      {key:'title',label:'Study / case title',type:'text',required:true,placeholder:'Give your investigation a title'},
+      {key:'question',label:'Research question',type:'textarea',placeholder:'What exactly do you want to understand?'},
+      {key:'context',label:'Background & context',type:'textarea',placeholder:'What is already known? What context matters?'},
+      {key:'perspectives',label:'Perspectives to compare',type:'textarea',placeholder:'Different theories, communities or viewpoints...'},
+      {key:'method',label:'Research method',type:'select',options:['Literature review','Historical / archival analysis','Public dataset analysis','Anonymous survey plan','Interview plan','Comparative case study','Other']},
+      {key:'evidence',label:'Evidence & sources',type:'textarea',placeholder:'Reliable sources, data and evidence...'},
+      {key:'ethics',label:'Ethics & limitations',type:'textarea',placeholder:'Privacy, consent, bias, limitations. Avoid collecting sensitive personal data.'},
+      {key:'findings',label:'Findings / reflections',type:'textarea',placeholder:'What does the evidence suggest?'},
+      {key:'next',label:'Next questions',type:'textarea',placeholder:'What would you investigate next?'}
+    ]};
+  }
+  if(group==='PHYSICAL SCIENCES' || group==='SPACE & FLIGHT' || group==='LIFE & EARTH' || group==='RARE & SPECIALIST FIELDS'){
+    return {heading:'Research investigation',description:'Turn a scientific curiosity into a structured investigation with a question, model, evidence and conclusions.',fields:[
+      {key:'title',label:'Investigation title',type:'text',required:true,placeholder:'Name your investigation'},
+      {key:'question',label:'Research question',type:'textarea',placeholder:'What phenomenon are you investigating?'},
+      {key:'hypothesis',label:'Hypothesis / prediction',type:'textarea',placeholder:'What do you expect, and why?'},
+      {key:'background',label:'Scientific background',type:'textarea',placeholder:'Relevant concepts, equations and prior findings...'},
+      {key:'variables',label:'Variables / conditions',type:'textarea',placeholder:'What changes, what is measured, what is controlled?'},
+      {key:'method',label:'Method / model',type:'textarea',placeholder:'Describe the safe method, model or simulation.'},
+      {key:'image',label:'Upload diagram / observation',type:'file'},
+      {key:'data',label:'Data & observations',type:'textarea',placeholder:'Measurements, units, tables and uncertainty...'},
+      {key:'analysis',label:'Analysis & interpretation',type:'textarea',placeholder:'What patterns do you see? Does the evidence support the hypothesis?'},
+      {key:'sources',label:'Sources',type:'textarea',placeholder:'Books, papers, datasets and links...'},
+      {key:'next',label:'Further questions',type:'textarea',placeholder:'What would you test or learn next?'}
+    ]};
+  }
+  if(group==='ENGINEERING & MAKING' || group==='INVENTION, PROJECTS & ENTERPRISE'){
+    return {heading:'Build & invention brief',description:'Define a useful goal, constraints, mechanism, prototype and test plan.',fields:[
+      {key:'title',label:'Project / invention name',type:'text',required:true,placeholder:'Name your project'},
+      {key:'problem',label:'Problem to solve',type:'textarea',placeholder:'What need or difficulty does this address?'},
+      {key:'user',label:'Who is it for?',type:'text',placeholder:'Intended user or context'},
+      {key:'principle',label:'Working principle / mechanism',type:'textarea',placeholder:'How should it work? What scientific principles apply?'},
+      {key:'materials',label:'Materials & components',type:'textarea',placeholder:'Wood, paper, fabric, mechanisms, components...'},
+      {key:'constraints',label:'Constraints & safety considerations',type:'textarea',placeholder:'Size, budget, available tools, safe use...'},
+      {key:'image',label:'Upload sketch / prototype photo',type:'file'},
+      {key:'steps',label:'Build stages',type:'textarea',placeholder:'Break the work into manageable stages.'},
+      {key:'tests',label:'Testing & success criteria',type:'textarea',placeholder:'How will you know it works? What will you measure?'},
+      {key:'improvements',label:'Iterations & improvements',type:'textarea',placeholder:'What changed after testing?'}
+    ]};
+  }
+  if(group==='SPORT, MOVEMENT & PERFORMANCE'){
+    return {heading:'Performance & analysis log',description:'Study a movement, strategy or sporting question through technique, observation and measurable evidence.',fields:[
+      {key:'title',label:'Activity / analysis title',type:'text',required:true,placeholder:'Name this project'},
+      {key:'question',label:'Question or objective',type:'textarea',placeholder:'What aspect of movement or performance are you studying?'},
+      {key:'movement',label:'Movement / technique',type:'textarea',placeholder:'Describe the movement or strategy.'},
+      {key:'principles',label:'Scientific principles',type:'textarea',placeholder:'Biomechanics, coordination, energy, decision-making...'},
+      {key:'method',label:'Observation method',type:'textarea',placeholder:'Video analysis, published data, diagrams, measurements...'},
+      {key:'findings',label:'Observations & analysis',type:'textarea',placeholder:'What patterns did you identify?'},
+      {key:'image',label:'Upload diagram / reference',type:'file'},
+      {key:'next',label:'Questions & next steps',type:'textarea',placeholder:'What would you examine next?'}
+    ]};
+  }
+  return {heading:'Project brief',description:'Give your idea a clear identity, purpose, working plan and record of progress.',fields:[
+    {key:'title',label:'Project title',type:'text',required:true,placeholder:'Name your project'},
+    {key:'goal',label:'Goal / central idea',type:'textarea',placeholder:'What are you trying to explore, create or understand?'},
+    {key:'context',label:'Background & inspiration',type:'textarea',placeholder:'What inspired this? What already exists?'},
+    {key:'approach',label:'Approach / method',type:'textarea',placeholder:'How will you work on it?'},
+    {key:'image',label:'Upload an image / reference',type:'file'},
+    {key:'materials',label:'Tools, materials & sources',type:'textarea',placeholder:'What will you need?'},
+    {key:'progress',label:'Progress & observations',type:'textarea',placeholder:'Record decisions and discoveries.'},
+    {key:'next',label:'Next steps',type:'textarea',placeholder:'What will you do next?'}
+  ]};
+}
+function DisciplinePage({selected,item,onBack}){
+ const data=profiles[item.group]||profiles['RARE & SPECIALIST FIELDS'];
+ const sibling=groups.find(g=>g.title===item.group)?.items.map(x=>x[0]).filter(x=>x!==selected).slice(0,8)||[];
+ const intro=specific[selected]||`${selected} explores a focused area within ${item.group.toLowerCase()}, using its own questions, concepts and methods to understand a particular part of the world.`;
+ const [activeTab,setActiveTab]=useState('guide');
+ const [checked,setChecked]=useState([]);
+ const [projects,setProjects]=useState([]);
+ const [modalOpen,setModalOpen]=useState(false);
+ const [draft,setDraft]=useState({});
+ const [draftImage,setDraftImage]=useState('');
+ const template=studioTemplate(selected,item.group);
+ const toggle=(v)=>setChecked(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v]);
+ const openCreator=(idea='')=>{const initial={};const firstText=template.fields.find(f=>f.type==='textarea');if(idea&&firstText)initial[firstText.key]=idea;setDraft(initial);setDraftImage('');setModalOpen(true)};
+ const updateDraft=(key,value)=>setDraft(old=>({...old,[key]:value}));
+ const saveProject=()=>{const title=draft.name||draft.title||draft['projectTitle']||draft.question||'Untitled project';setProjects(old=>[{id:Date.now(),title,values:{...draft},image:draftImage},...old]);setModalOpen(false);setDraft({});setDraftImage('')};
+ const displayFields=template.fields.filter(f=>f.type!=='file'&&draft[f.key]);
+ return <section className="discipline-page">
 <div className="discipline-kicker"><span>ATS / FIELD GUIDE</span><span>FIELD {String(all.findIndex(x=>x.name===selected)+1).padStart(3,'0')} / {String(all.length).padStart(3,'0')}</span></div>
 <div className="field-hero"><div className="field-hero-copy"><div className="eyebrow">— YOUR EXPLORATION STARTS HERE</div><div className="discipline-icon"><item.Icon/></div><h1>{selected}</h1><p>{intro}</p><div className="field-meta"><span>{item.group}</span><span>FIELD GUIDE · PROJECT SPACE</span></div></div><div className="discipline-art"><div className="art-ring ring-a"/><div className="art-ring ring-b"/><div className="art-core"><item.Icon/></div><span className="art-spark spark-a">✳</span><span className="art-spark spark-b">·</span><span className="art-label">A FIELD OF<br/>POSSIBILITY</span></div></div>
 <nav className="field-nav field-tabs" aria-label="Discipline sections"><button type="button" className={activeTab==='guide'?'current':''} onClick={()=>setActiveTab('guide')}><BookOpen/> FIELD GUIDE</button><button type="button" className={activeTab==='projects'?'current':''} onClick={()=>setActiveTab('projects')}><Lightbulb/> PROJECT STUDIO</button><button type="button" className={activeTab==='resources'?'current':''} onClick={()=>setActiveTab('resources')}><BookMarked/> RESOURCES</button></nav>
@@ -203,9 +347,13 @@ function DisciplinePage({selected,item,onBack}){const data=profiles[item.group]|
 <section id="field-questions" className="field-section"><div className="section-heading"><span>06 / THINK LIKE A RESEARCHER</span><h2>Questions worth investigating</h2><p>Use these as starting points for reading, discussion, experiments, models or independent research.</p></div><InfoCard title="Open questions" items={data.questions} icon={MessageCircleQuestion}/></section>
 <section id="field-connections" className="field-section"><div className="section-heading"><span>08 / THINK ACROSS BOUNDARIES</span><h2>Connections to other disciplines</h2><p>Some of the most interesting discoveries happen where subjects overlap.</p></div><div className="connection-box"><div><Layers/><b>Related fields in this collection</b></div><div className="connection-tags">{sibling.slice(0,6).map(x=><button key={x} onClick={()=>window.dispatchEvent(new CustomEvent('ats-open-discipline',{detail:x}))}>{x}<ChevronRight/></button>)}</div><p>Try combining {selected.toLowerCase()} with mathematics, design, computing, history or philosophy. Ask what each discipline can reveal that the others cannot.</p></div></section>
 <section id="field-pathway" className="field-section"><div className="section-heading"><span>08 / FROM CURIOUS TO CAPABLE</span><h2>A practical learning path</h2><p>A flexible sequence. Move at your own pace and return to earlier steps whenever a new question requires it.</p></div><div className="pathway"><div><span>01</span><section><b>Orient yourself</b><p>Learn the field’s purpose, vocabulary and major questions. Find one accessible overview and write down what you do not yet understand.</p></section></div><div><span>02</span><section><b>Build foundations</b><p>Study the prerequisite concepts and practise explaining them in your own words. Work through examples rather than only reading definitions.</p></section></div><div><span>03</span><section><b>Investigate</b><p>Choose a narrow question. Find trustworthy sources, compare explanations and keep track of evidence and uncertainty.</p></section></div><div><span>04</span><section><b>Create and communicate</b><p>Make a model, experiment, design, essay, map or prototype. Explain your process, limitations and what you would investigate next.</p></section></div></div></section></div>}{activeTab==='projects'&&<div className="field-tab-panel">
-<section id="field-projects" className="field-section"><div className="section-heading"><span>07 / MAKE SOMETHING</span><h2>The project studio</h2><p>Move from consuming information to producing something of your own. Start small, document your decisions and improve your work.</p></div><div className="project-grid">{data.ideas.map((x,i)=><article className="project-card" key={x}><span>PROJECT 0{i+1}</span><p>{x}</p><button onClick={()=>setNotes(old=>old?old+'\n\n'+x:x)}>Add to my project notes <ChevronRight/></button></article>)}</div><div className="notes-panel"><label htmlFor="field-notes">YOUR WORKING NOTES</label><textarea id="field-notes" value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Write questions, sketches to make, sources to check, or your own project idea..."/><small>Notes stay in this page while it is open. Copy them somewhere safe if you want to keep them.</small><button onClick={()=>navigator.clipboard?.writeText(notes)} disabled={!notes.trim()}>Copy notes</button></div></section>
-</div>}{activeTab==='resources'&&<div className="field-tab-panel">
+<section id="field-projects" className="field-section"><div className="studio-intro"><div className="section-heading"><span>07 / MAKE SOMETHING</span><h2>Your {selected} studio</h2><p>{template.description} Each entry gets its own tailored form instead of a generic notes box.</p></div><button className="studio-add" onClick={()=>openCreator()}><Plus/> CREATE NEW</button></div><div className="project-grid">{data.ideas.map((x,i)=><article className="project-card" key={x}><span>PROJECT 0{i+1}</span><p>{x}</p><button onClick={()=>openCreator(x)}>Use this idea <ChevronRight/></button></article>)}</div>
+{projects.length===0?<div className="studio-empty"><div className="empty-mark"><Plus/></div><b>Your studio is waiting for its first creation.</b><p>Use a suggested idea or create a new {selected.toLowerCase()} entry. Your saved cards will appear here.</p><button onClick={()=>openCreator()}><Plus/> CREATE YOUR FIRST ENTRY</button></div>:<div className="saved-projects"><div className="saved-heading"><span>YOUR CREATIONS</span><b>{projects.length} {projects.length===1?'ENTRY':'ENTRIES'}</b></div><div className="saved-grid">{projects.map(project=><article className="saved-card" key={project.id}>{project.image&&<img src={project.image} alt={project.title}/>}<div className="saved-card-body"><span>{template.heading.toUpperCase()}</span><h3>{project.title}</h3>{displayFields.filter(f=>project.values[f.key]).slice(0,5).map(f=><p key={f.key}><b>{f.label}:</b> {project.values[f.key]}</p>)}<button onClick={()=>setProjects(old=>old.filter(x=>x.id!==project.id))}>REMOVE ENTRY</button></div></article>)}</div></div>}
+</section></div>}{activeTab==='resources'&&<div className="field-tab-panel">
 <section id="field-resources" className="field-section"><div className="section-heading"><span>10 / GO FURTHER</span><h2>Learning resources & research</h2><p>Start with reliable educational material, then move toward specialist books, papers, databases and professional organisations.</p></div><ResourceLinks items={data.resources}/><div className="research-note"><BookOpen/><p><b>Research tip</b> When you find a claim, trace it to its original source if possible. Check who produced it, when it was published, what evidence it uses and whether other reliable sources agree.</p></div></section>
 </div>}</div>
+{modalOpen&&<div className="studio-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setModalOpen(false)}}><section className="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title"><header><div><span>ATS / PROJECT STUDIO</span><h2 id="studio-modal-title">{template.heading}</h2><p>{template.description}</p></div><button className="studio-close" aria-label="Close creator" onClick={()=>setModalOpen(false)}><X/></button></header><div className="studio-form">
+{template.fields.map(field=><label className={field.type==='textarea'?'studio-field wide':field.type==='range'?'studio-field range-field':'studio-field'} key={field.key}><span>{field.label}{field.required?' *':''}</span>{field.type==='textarea'?<textarea value={draft[field.key]||''} placeholder={field.placeholder} onChange={e=>updateDraft(field.key,e.target.value)}/>:field.type==='select'?<select value={draft[field.key]||''} onChange={e=>updateDraft(field.key,e.target.value)}><option value="">Choose...</option>{field.options.map(option=><option key={option}>{option}</option>)}</select>:field.type==='range'?<div className="range-control"><input type="range" min={field.min} max={field.max} value={draft[field.key]??5} onChange={e=>updateDraft(field.key,e.target.value)}/><b>{draft[field.key]??5}/10</b></div>:field.type==='file'?<div className="upload-control"><input type="file" accept="image/*" onChange={e=>{const file=e.target.files?.[0];if(file){const reader=new FileReader();reader.onload=()=>setDraftImage(String(reader.result));reader.readAsDataURL(file)}}}/>{draftImage&&<img src={draftImage} alt="Selected upload preview"/>}</div>:<input type="text" value={draft[field.key]||''} placeholder={field.placeholder||''} onChange={e=>updateDraft(field.key,e.target.value)}/>}</label>)}
+</div><footer><span>* Required field</span><div><button className="studio-cancel" onClick={()=>setModalOpen(false)}>CANCEL</button><button className="studio-save" onClick={saveProject} disabled={!String(draft.name||draft.title||'').trim()}>CONFIRM & ADD TO STUDIO <Plus/></button></div></footer></section></div>}
 <div className="discipline-bottom"><button className="back-link" onClick={onBack}><ArrowLeft/> Back to all disciplines</button><span>ATS · IMAGINE · EXPLORE · INVENT</span></div></section>}
 export default function App(){const [selected,setSelected]=useState(null),[open,setOpen]=useState(false),[hidden,setHidden]=useState(false);const item=all.find(x=>x.name===selected);React.useEffect(()=>{const handler=e=>setSelected(e.detail);window.addEventListener('ats-open-discipline',handler);return()=>window.removeEventListener('ats-open-discipline',handler)},[]);return <div className={`app ${hidden?'nav-hidden':''}`}><Sidebar selected={selected} onSelect={setSelected} open={open} onClose={()=>setOpen(false)} hidden={hidden}/><main><header className="top"><button className="nav-toggle" aria-label={hidden?'Show discipline menu':'Hide discipline menu'} title={hidden?'Show menu':'Hide menu'} onClick={()=>{if(window.innerWidth<=760){setOpen(true)}else{setHidden(!hidden)}}}>{hidden?<PanelLeftOpen/>:<PanelLeftClose/>}</button><button className="hamb" aria-label="Open discipline menu" onClick={()=>setOpen(true)}><Menu/></button><div>THE WORKSHOP <span>›</span> {selected||'ALL DISCIPLINES'}</div><label>IMAGINE · EXPLORE · INVENT <b>✳</b></label></header><div className="workspace">{!selected?<><section className="intro"><div className="eyebrow">— AN OPEN SPACE FOR IDEAS</div><h1>Every great invention<br/>begins with a <em>thought.</em></h1><p>A workshop for exploring ideas across disciplines, connecting distant concepts, and giving imagination room to wander.</p><div className="hint"><b>✳</b> Choose a discipline. Follow a question. See where it leads.</div></section><div className="orbit-art"><div className="ellipse one"/><div className="ellipse two"/><div className="idea"><Lightbulb/></div><span className="tag t1">IDEAS</span><span className="tag t2">CURIOSITY</span><span className="tag t3">POSSIBILITY</span><i>✳</i></div><section className="overview"><div className="overview-head"><div><div className="eyebrow">A UNIVERSE OF SUBJECTS</div><h2>Explore a discipline</h2></div><small>{all.length} fields of exploration</small></div><div className="tiles">{groups.map(g=><button key={g.title} onClick={()=>setSelected(g.items[0][0])}><span>{g.title}</span><b>{String(g.items.length).padStart(2,'0')}</b><ChevronRight/></button>)}</div></section></>:item?<DisciplinePage key={selected} selected={selected} item={item} onBack={()=>setSelected(null)}/>:null}<footer><span>ATELIER SCIENTIFIQUE</span><span>BUILT FOR IDEAS THAT HAVE YET TO EXIST.</span></footer></div></main></div>}
