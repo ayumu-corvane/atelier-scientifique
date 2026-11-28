@@ -19,10 +19,10 @@ export default async function handler(req, res) {
     }
   }
 
-  const key = process.env.OPENAI_API_KEY;
+  const key = process.env.GEMINI_API_KEY;
   if (!key) {
     return res.status(503).json({
-      error: "AI Lab is designed and ready, but its AI connection has not been configured yet. A parent or guardian needs to add the private OPENAI_API_KEY in the Vercel project settings."
+      error: "Your Assistant is ready, but its Gemini connection has not been configured yet. A parent or guardian needs to add the private GEMINI_API_KEY in the Vercel project settings."
     });
   }
 
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
   const messages = Array.isArray(body.messages) ? body.messages.slice(-24) : [];
   const safeMessages = messages
     .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-    .map(m => ({ role: m.role, content: m.content.slice(0, 12000) }));
+    .map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content.slice(0, 12000) }] }));
 
   if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") {
     return res.status(400).json({ error: "Write a message before sending." });
@@ -56,7 +56,7 @@ export default async function handler(req, res) {
     "The user is a teenager. Keep responses age-appropriate, supportive, and intellectually respectful. Do not provide explicit sexual content or practical instructions for self-harm, violence, weapons, dangerous substances, or dangerous challenges.",
     "Be accurate and transparent. Distinguish established facts, uncertainty, hypotheses, and creative invention. Do not fabricate sources or claim to have performed actions you have not performed.",
     "Adapt to this user-defined assistant profile:",
-    "Name: " + clean(persona.name || "Aster"),
+    "Name: " + clean(persona.name || "Your Assistant"),
     "Role: " + clean(persona.role || "A multidisciplinary research companion"),
     "Personality: " + clean(persona.personality || "Curious, thoughtful, rigorous and imaginative"),
     "Conversation style: " + clean(persona.tone || "Warm & clear"),
@@ -67,39 +67,39 @@ export default async function handler(req, res) {
   ].join("\n");
 
   try {
-    const upstream = await fetch("https://api.openai.com/v1/responses", {
+    const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent", {
       method: "POST",
       headers: {
-        "Authorization": "Bearer " + key,
+        "x-goog-api-key": key,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-5-mini",
-        instructions,
-        input: safeMessages,
-        max_output_tokens: 1800
+        systemInstruction: { parts: [{ text: instructions }] },
+        contents: safeMessages,
+        generationConfig: { maxOutputTokens: 1800 }
       })
     });
 
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       const message = upstream.status === 401 || upstream.status === 403
-        ? "The AI connection credentials need to be checked by the project administrator."
+        ? "The Gemini connection credentials or API access need to be checked by the project administrator."
         : upstream.status === 429
-          ? "The AI service is temporarily busy or its usage limit has been reached. Please try again later."
-          : "The AI service could not complete that reply. Please try again.";
+          ? "Gemini's free usage limit has been reached for now. Please wait and try again later."
+          : "Gemini could not complete that reply. Please try again.";
       return res.status(upstream.status === 429 ? 429 : 502).json({ error: message });
     }
 
-    const reply = data.output_text || (data.output || [])
-      .flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text")
-      .map(item => item.text)
-      .join("\n");
+    const reply = (data.candidates || [])
+      .flatMap(candidate => candidate.content?.parts || [])
+      .filter(part => typeof part.text === "string")
+      .map(part => part.text)
+      .join("\n")
+      .trim();
 
-    if (!reply) return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
+    if (!reply) return res.status(502).json({ error: "Gemini did not return a text response. Please try again." });
     return res.status(200).json({ reply });
   } catch {
-    return res.status(502).json({ error: "Could not reach the AI service. Please try again." });
+    return res.status(502).json({ error: "Could not reach Gemini. Please try again." });
   }
 }
