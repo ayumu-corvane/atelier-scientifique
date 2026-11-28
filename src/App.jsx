@@ -399,7 +399,7 @@ function AIPage({onNameChange}){
   }finally{setSending(false)}
  };
  return <section className="ai-lab">
-  <header className="ai-heading"><div><span>ATS / INTELLIGENCE STUDIO</span><h1><Sparkles/> Your Assistant</h1><p>A conversation space for questions, research, brainstorming, explanations and ambitious ideas.</p></div><button className="ai-settings-button" onClick={()=>setSettingsOpen(true)}><Settings2/> CUSTOMISE AI</button></header>
+  <header className="ai-heading"><div><span>ATS / INTELLIGENCE STUDIO</span><h1><Sparkles/> {settings.name?.trim()||'Your Assistant'}</h1><p>A conversation space for questions, research, brainstorming, explanations and ambitious ideas.</p></div><button className="ai-settings-button" onClick={()=>setSettingsOpen(true)}><Settings2/> CUSTOMISE AI</button></header>
   <div className="ai-shell">
    <aside className="ai-history"><div className="ai-history-top"><b>YOUR CONVERSATIONS</b><button onClick={newChat} title="New conversation"><Plus/></button></div><button className="ai-new-chat" onClick={newChat}><Plus/> NEW CHAT</button>
     {chats.length===0?<div className="ai-history-empty">Your conversations will appear here.</div>:chats.map(chat=><div className={'ai-history-item '+(chat.id===activeId?'selected':'')} key={chat.id}><button className="ai-history-open" onClick={()=>{setActiveId(chat.id);setError('')}}><MessageSquare/><span>{chat.title}</span></button><button className="ai-history-action" title="Rename" onClick={()=>renameChat(chat.id)}>✎</button><button className="ai-history-action" title="Delete" onClick={()=>deleteChat(chat.id)}><Trash2/></button></div>)}
