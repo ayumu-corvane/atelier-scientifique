@@ -144,3 +144,75 @@
 .field-tab-panel{min-height:360px;padding:18px 0 34px}
 .field-tab-panel .field-section{padding-top:32px;border-bottom:0}
 @media(max-width:760px){.field-tabs{margin:0 -24px;padding:12px 24px}.field-tabs button{padding:11px 12px;font-size:8px;gap:7px}.field-tab-panel{padding-top:8px}}
+
+/* Adaptive Project Studio creator and saved entries */
+.studio-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.studio-add,.studio-empty button{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-shrink:0;padding:12px 15px;border:1px solid #cda78e;background:#f0ebe3;color:#95664d;font:9px 'DM Mono';letter-spacing:.1em}
+.studio-add:hover,.studio-empty button:hover,.studio-save:hover{background:#e9dfd2}
+.studio-add svg,.studio-empty button svg{width:15px;height:15px}
+.studio-empty{margin-top:20px;padding:42px 20px;text-align:center;border:1px dashed #d8cabc;background:#f9f7f2;display:flex;flex-direction:column;align-items:center}
+.empty-mark{width:46px;height:46px;border:1px solid #dfd3c5;border-radius:50%;display:grid;place-items:center;color:#b87354;background:#f0ebe3;margin-bottom:14px}
+.empty-mark svg{width:20px}
+.studio-empty>b{font:500 20px 'Playfair Display';color:#39444c}
+.studio-empty p{max-width:470px;color:#7b7d75;font-size:12px;line-height:1.8;margin:8px 0 18px}
+.studio-empty button svg{width:15px}
+.saved-projects{margin-top:25px}
+.saved-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #e3ddd3;font:9px 'DM Mono';letter-spacing:.13em;color:#9b7159}
+.saved-heading b{font-weight:400;color:#8b918b}
+.saved-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.saved-card{background:#fbfaf7;border:1px solid #e4ded4;display:flex;flex-direction:column;min-width:0}
+.saved-card>img{width:100%;height:210px;object-fit:cover;border-bottom:1px solid #e4ded4}
+.saved-card-body{padding:17px 18px}
+.saved-card-body>span{font:8px 'DM Mono';letter-spacing:.13em;color:#b17a5e}
+.saved-card-body h3{font:500 22px 'Playfair Display';color:#35414a;margin:8px 0 12px}
+.saved-card-body>p{font-size:11px;line-height:1.7;color:#777970;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.saved-card-body>p b{color:#4d5960;font-weight:600}
+.saved-card-body>button{margin-top:12px;padding:8px 0 0;border:0;border-top:1px solid #e8e2d9;background:transparent;color:#a06e54;font:8px 'DM Mono';letter-spacing:.1em}
+.personality-mini{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding:12px;background:#f1eee7}
+.personality-mini>div{display:grid;grid-template-columns:75px 1fr;align-items:center;gap:7px}
+.personality-mini span{font:8px 'DM Mono';color:#797d76}
+.personality-mini i{height:5px;background:#ddd7cc;display:block;overflow:hidden}
+.personality-mini i b{display:block;height:100%;background:#b77c5e}
+.studio-overlay{position:fixed;inset:0;z-index:30;background:#17202bb8;display:grid;place-items:center;padding:22px}
+.studio-modal{width:min(920px,100%);max-height:min(92vh,900px);overflow:auto;background:#f8f6f1;border:1px solid #d8cabc;box-shadow:0 25px 80px #1115}
+.studio-modal>header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:18px;padding:23px 27px 19px;background:#f8f6f1;border-bottom:1px solid #e1d9ce}
+.studio-modal>header>div>span{font:8px 'DM Mono';letter-spacing:.15em;color:#ad795c}
+.studio-modal>header h2{font:500 30px 'Playfair Display';color:#303b44;margin:7px 0}
+.studio-modal>header p{font-size:11px;line-height:1.6;color:#7a7d75;margin:0;max-width:650px}
+.studio-close{width:34px;height:34px;flex-shrink:0;border:1px solid #e2dacf;background:#f2eee7;color:#68716f;display:grid;place-items:center}
+.studio-close svg{width:17px}
+.studio-form{padding:21px 27px 27px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.studio-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.studio-field>span{font:9px 'DM Mono';letter-spacing:.06em;color:#796b5f}
+.studio-field input[type=text],.studio-field textarea,.studio-field select{width:100%;min-width:0;border:1px solid #ded7cc;background:#fffefa;color:#39444c;padding:11px 12px;outline-color:#bd8a6b;font:11px/1.6 'DM Sans'}
+.studio-field textarea{min-height:88px;resize:vertical}
+.studio-field.wide{grid-column:1/-1}
+.studio-field.range-field{padding:10px 12px;background:#f0ece4;border:1px solid #e3dbcf}
+.range-control{display:flex;align-items:center;gap:12px}
+.range-control input{flex:1;accent-color:#b87354}
+.range-control b{font:10px 'DM Mono';color:#a06e54;min-width:30px}
+.upload-control{display:flex;flex-direction:column;gap:10px}
+.upload-control input{font-size:10px;color:#777970}
+.upload-control img{width:100%;max-height:220px;object-fit:contain;object-position:left center;background:#eee9df;border:1px solid #e1d8ca}
+.studio-modal>footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 27px;background:#f0ece4;border-top:1px solid #ded6ca}
+.studio-modal>footer>span{font:8px 'DM Mono';color:#91877c}
+.studio-modal>footer>div{display:flex;align-items:center;gap:9px}
+.studio-cancel,.studio-save{padding:11px 13px;border:1px solid #d4c8b9;background:#f8f6f1;color:#826b59;font:8px 'DM Mono';letter-spacing:.08em}
+.studio-save{display:flex;align-items:center;gap:8px;background:#e9dfd2;color:#875d46;border-color:#c9aa91}
+.studio-save svg{width:14px}
+.studio-save:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:760px){
+ .studio-intro{flex-direction:column}
+ .studio-add{align-self:flex-start}
+ .saved-grid{grid-template-columns:1fr}
+ .studio-overlay{padding:8px}
+ .studio-modal{max-height:96vh}
+ .studio-modal>header{padding:18px}
+ .studio-modal>header h2{font-size:25px}
+ .studio-form{grid-template-columns:1fr;padding:17px 18px 22px;gap:13px}
+ .studio-field.wide{grid-column:auto}
+ .studio-modal>footer{padding:12px 15px;align-items:flex-start;flex-direction:column}
+ .studio-modal>footer>div{width:100%;justify-content:flex-end;flex-wrap:wrap}
+ .studio-save{font-size:7px}
+ .personality-mini{grid-template-columns:1fr}
+}
