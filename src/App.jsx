@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import React, {useState} from 'react';
 import {Atom,Orbit,Rocket,Calculator,Shapes,Cog,Bot,Palette,BookOpen,FlaskConical,Dna,Leaf,CircuitBoard,Ruler,DraftingCompass,Telescope,Brain,Code2,Music2,Feather,Landmark,Waves,ChevronRight,Menu,X,Lightbulb,Compass,PanelLeftClose,PanelLeftOpen,ArrowLeft} from 'lucide-react';
 const groups=[
 {title:'PHYSICAL SCIENCES',items:[['Theoretical Physics',Atom],['Quantum Physics',Waves],['Classical Physics',Orbit],['Particle Physics',Atom],['Nuclear Physics',Atom],['Chemistry',FlaskConical]]},
